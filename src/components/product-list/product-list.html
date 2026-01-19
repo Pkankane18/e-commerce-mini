@@ -1,0 +1,18 @@
+<div class="product-list">
+  <h3>Product List</h3>
+
+  <div *ngIf="products.length === 0" class="empty">No products found</div>
+
+  <div *ngFor="let product of products" class="product-card">
+    <div class="product-name">{{ product.name }}</div>
+    <div class="product-category">{{ product.category }}</div>
+    <div class="product-price">${{ product.price }}</div>
+    <div
+      class="stock-status"
+      [class.in-stock]="product.inStock"
+      [class.out-of-stock]="!product.inStock"
+    >
+      {{ product.inStock ? '✅ In Stock' : '❌ Out of Stock' }}
+    </div>
+  </div>
+</div>
